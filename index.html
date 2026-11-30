@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shan Yang</title>
-    <meta name="description" content="Shan Yang — Research Engineer. RL post-training infrastructure for multimodal and agentic models: the training stacks, reward environments, and rollout systems that turn research ideas into trained models.">
-    <meta property="og:title" content="Shan Yang — Research Engineer, RL Post-Training Infrastructure">
-    <meta property="og:description" content="RL post-training infrastructure for multimodal and agentic models: training stacks, reward environments, and rollout systems that turn research ideas into trained models.">
+    <meta name="description" content="Shan Yang — Research Engineer. RL post-training and evaluation for reasoning and agentic models: the evals, rewards, and analyses that show what training actually changed and what to train next.">
+    <meta property="og:title" content="Shan Yang — Research Engineer, RL Post-Training &amp; Evaluation">
+    <meta property="og:description" content="RL post-training and evaluation for reasoning and agentic models: evals, rewards, and analyses that show what training actually changed.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shanyang.me/">
-    <meta property="og:image" content="https://shanyang.me/images/og_card.png">
+    <meta property="og:image" content="https://shanyang.me/images/og_card.png?v=20261130">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Shan Yang, Research Engineer. RL post-training infrastructure for multimodal and agentic models.">
+    <meta property="og:image:alt" content="Shan Yang, Research Engineer. RL post-training and evaluation for reasoning and agentic models.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shan Yang — Research Engineer, RL Post-Training Infrastructure">
-    <meta name="twitter:image" content="https://shanyang.me/images/og_card.png">
+    <meta name="twitter:title" content="Shan Yang — Research Engineer, RL Post-Training &amp; Evaluation">
+    <meta name="twitter:image" content="https://shanyang.me/images/og_card.png?v=20261130">
     <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,15 +36,15 @@
                 <img src="images/shan_v2.jpeg" alt="Shan Yang" class="profile-image">
                 <div class="hero-text">
                     <h1>Shan Yang</h1>
-                    <p class="subtitle">Research Engineer · RL post-training infrastructure for multimodal and agentic models</p>
-                    <p class="bio">Ten years building ML systems end-to-end — from a production video understanding stack at Google DeepMind to RL post-training pipelines at Amazon and Adobe. Most recently I built the full GSPO+DAPO training stack (verl on FSDP, vLLM rollouts, rule-based and LLM-judge verifiers) that took Qwen3-VL-8B-Thinking from 8.0 to 26.3 on a held-out olympiad benchmark in ~360 H200-GPU-hours across three runs.</p>
+                    <p class="subtitle">Research Engineer · RL post-training and evaluation for reasoning and agentic models</p>
+                    <p class="bio">Ten years building ML systems end to end at Google DeepMind, Amazon, and Adobe. I work on the question every post-training run needs answered: what did training actually change, and what should we train next. In 2026 I trained an RL recipe that took Qwen3-VL-8B-Thinking from 8.0 to 26.3 on a held-out olympiad benchmark (Physics-R1), then asked what outcome RL actually changes across 20 released reasoning models (What Outcome RL Buys).</p>
                     <div class="contact">
                         <a href="mailto:alexyangshan@gmail.com" class="contact-link">alexyangshan@gmail.com</a>
                         <a href="https://scholar.google.com/citations?user=WLk8ZikAAAAJ" class="contact-link">Google Scholar</a>
                         <a href="https://github.com/shanyang-me" class="contact-link">GitHub</a>
                         <a href="https://huggingface.co/shanyangmie" class="contact-link">Hugging Face</a>
                         <a href="/blog/" class="contact-link">Blog</a>
-                        <a href="docs/shanyang_resume.pdf?v=20261005" class="btn-resume">CV</a>
+                        <a href="docs/shanyang_resume.pdf?v=20261130" class="btn-resume">CV</a>
                     </div>
                 </div>
             </div>
@@ -118,21 +118,6 @@
         </section>
 
         <section class="latest">
-            <div class="latest-tag">New Post</div>
-            <div class="latest-content">
-                <img src="blog/assets/agent-built-game-assets/og.jpg" alt="A boss creature built and rigged by a coding agent, roaring in an Unreal Engine 5 arena" class="latest-image">
-                <div class="latest-text">
-                    <h2>Rebuilding an AI Shooter: 4.7 Agent-Hours vs. 50–80 Person-Days</h2>
-                    <p>I replicated a published turntable → Blender → Unreal game pipeline with Claude Code, end to end and unattended: monsters, a rifle, a level kit, a playable three.js shooter and a UE5 boss fight for about $68 and 4.7 agent-hours, against an estimated 50–80 person-days by hand. Every build ran unattended from a prompt.</p>
-                    <div class="links">
-                        <a href="/blog/agent-built-game-assets/">read the post</a>
-                        <a href="/blog/">all posts</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="latest">
             <div class="latest-tag">New Paper</div>
             <div class="latest-content">
                 <img src="what-outcome-rl-buys/fig1.png" alt="Pooled change in pass@1 split into finishing, reliability and reach" class="latest-image">
@@ -143,6 +128,21 @@
                         <a href="https://arxiv.org/abs/2610.34894">arXiv</a>
                         <a href="/what-outcome-rl-buys/">project page</a>
                         <a href="https://github.com/shanyang-me/outcome-rl-buys">code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest">
+            <div class="latest-tag">New Post</div>
+            <div class="latest-content">
+                <img src="blog/assets/agent-built-game-assets/og.jpg" alt="A boss creature built and rigged by a coding agent, roaring in an Unreal Engine 5 arena" class="latest-image">
+                <div class="latest-text">
+                    <h2>Rebuilding an AI Shooter: 4.7 Agent-Hours vs. 50–80 Person-Days</h2>
+                    <p>I replicated a published turntable → Blender → Unreal game pipeline with Claude Code, end to end and unattended: monsters, a rifle, a level kit, a playable three.js shooter and a UE5 boss fight for about $68 and 4.7 agent-hours, against an estimated 50–80 person-days by hand. Every build ran unattended from a prompt.</p>
+                    <div class="links">
+                        <a href="/blog/agent-built-game-assets/">read the post</a>
+                        <a href="/blog/">all posts</a>
                     </div>
                 </div>
             </div>
@@ -199,12 +199,6 @@
                     <div class="release-tag">Code · GitHub</div>
                     <a href="https://github.com/google/aistplusplus_api">AIST++ Dataset API</a>
                     <p>Loaders and tooling for the AIST++ 3D dance dataset (from AI Choreographer, ICCV 2021).</p>
-                </div>
-
-                <div class="release-item">
-                    <div class="release-tag">Agentic System</div>
-                    <a href="/lumi/">Lumi Research Manager</a>
-                    <p>Seven specialist agents orchestrated over LangGraph across a staged research pipeline, dispatched in natural language rather than through a fixed DAG. Agents run as Claude CLI subprocesses with MCP tool access, share state through Prisma/SQLite, hold multi-round discussions logged per turn, and sync progress to Notion.</p>
                 </div>
 
             </div>
