@@ -90,7 +90,7 @@
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Shan Yang} \\ \vspace{4pt}
-    \small Research Engineer --- RL Post-Training Infrastructure for Multimodal \& Agentic Models \\
+    \small Research Engineer --- RL Post-Training \& Evaluation \\
     \vspace{4pt}
     \href{mailto:alexyangshan@gmail.com}{\underline{alexyangshan@gmail.com}} $|$
     \href{https://shanyang.me}{\underline{shanyang.me}} $|$
@@ -99,79 +99,82 @@
     \href{https://huggingface.co/shanyangmie}{\underline{Hugging Face}}
 \end{center}
 
-%-----------PROFESSIONAL SUMMARY-----------
-\section{Professional Summary}
+%-----------SUMMARY-----------
+\section{Summary}
   \resumeItemListStart
-    \resumeItem{\textbf{Ten years building ML systems end-to-end} --- from a production video understanding stack at Google DeepMind to RL post-training pipelines at Amazon and Adobe. I build the training stacks, reward environments, and rollout systems that turn research ideas into trained models}
-    \resumeItem{Most recently built the full \textbf{GSPO+DAPO training stack} (verl on FSDP, vLLM rollouts, rule-based and LLM-judge verifiers) that took Qwen3-VL-8B-Thinking from \textbf{8.0 to 26.3} on a held-out olympiad benchmark in \textbf{$\sim$360 H200-GPU-hours} across three runs (\textbf{Physics-R1}, sole-author arXiv 2026)}
-    \resumeItem{Shipped \textbf{0-to-1 systems at scale}: Amazon's multimodal video search (deployed to customers), a 10B+ parameter video-generation stack for Prime Video, and a TensorFlow video object detection system at DeepMind that underpinned ICCV 2021 (\textbf{700+} citations) and NeurIPS 2021 (\textbf{800+} citations) papers}
+    \resumeItem{\textbf{Ten years shipping ML systems end to end} at Google DeepMind, Amazon, and Adobe. I work on the question every post-training run needs answered: \textbf{what did training actually change, and what should we train next} --- and I build the evals, rewards, and analyses that answer it}
+    \resumeItem{In 2026, ran two sole-authored RL studies end to end, with code and data released: trained an RL recipe that lifted a held-out visual-physics benchmark from \textbf{8.0 to 26.3} (Physics-R1), then asked \textbf{what outcome RL actually changes} across 20 released reasoning models (What Outcome RL Buys)}
   \resumeItemListEnd
 
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Stack}
+%-----------INDEPENDENT RESEARCH-----------
+\section{Independent Research (2026)}
   \resumeSubHeadingListStart
-    \resumeSubItem{\textbf{Post-training algorithms:} SFT, DPO, RLHF, GRPO, GSPO, DAPO; Physics-R1 settled on GSPO+DAPO at 8B, the multi-turn follow-up runs decoupled advantages over a two-turn episode}
-    \resumeSubItem{\textbf{Training \& rollout infrastructure:} verl 0.6.1 on FSDP; vLLM for rollout serving; PyTorch, DeepSpeed; TensorFlow (2017--2021); distributed training at 10B+ params}
-    \resumeSubItem{\textbf{Reward systems:} rule-based verifiers, LLM judges, unit-consistency checks, component-level reward logging so it is visible which term is driving the gradient; in-rollout tool harnesses (stop-token interception, sandboxed execution, \texttt{<tool\_result>} feedback)}
-    \resumeSubItem{\textbf{Data pipelines:} multi-stage audit and contamination screening (lexical, embedding, then judge) gating every training corpus; held-out benchmark construction; preference-data pipelines}
+    \resumeSubheading
+      {What Outcome RL Buys: Finishing, Reliability, Rarely Reach}{sole author}
+      {arXiv 2610.34894 \,(\href{https://shanyang.me/what-outcome-rl-buys/}{project} / \href{https://github.com/shanyang-me/outcome-rl-buys}{code})}{}
+      \resumeItemListStart
+                \resumeItem{Asked what outcome RL actually changes across \textbf{20 released reasoning models} (1.5B--32B, seven bases): where the base runs out of budget, \textbf{82\%} of the pass@1 gain is finishing; with enough tokens the gain is reliability; reach adds at most \textbf{2.1 points} on any of four physics and math sets}
+        \resumeItem{Split each pass@1 change \textbf{exactly} into finishing, reliability, and reach against the base thinking model at fixed token budgets, with bootstrap intervals, a frozen answer matcher, and an audited judge; the release rebuilds every table from row-level data}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Physics-R1: Audited Olympiad Corpus and Recipe for Visual Physics Reasoning}{sole author}
+      {arXiv 2605.14040 \,(\href{https://shanyang.me/physics-r1-page/}{project} / \href{https://github.com/shanyang-me/physics-r1-code}{code} / \href{https://huggingface.co/shanyangmie}{data})}{}
+      \resumeItemListStart        \resumeItem{RL recipe (GSPO+DAPO on verl/FSDP, vLLM rollouts) took Qwen3-VL-8B-Thinking from \textbf{8.0 to 26.3} on PhysOlym-A ($+15.7$\,pp on PhysReason) in $\sim$360 H200-GPU-hours}
+        \resumeItem{Five-component physics-native reward (answer, format, dimensions, symbols, consistency) with per-component logging; eval harnesses for four benchmarks plus closed-API baselines; LLM judges checked for alignment}
+
+        \resumeItem{\textbf{Contamination audit} (5-gram Jaccard, then embedding similarity, then judge) cut a 14,294-record pool to \textbf{6,432} records clean against six public evals; built \textbf{PhysOlym-A}, a 500-problem held-out benchmark, 99.8\% novel-source}
+      \resumeItemListEnd
+
   \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
-\section{Engineering \& Research Experience}
+\section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
       {Adobe Foundry}{San Jose, CA}
       {Staff Applied Scientist}{March 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Own \textbf{end-to-end post-training for multi-reference image generation} on enterprise foundation models: data curation and SFT pipeline to date, now extending to \textbf{RLVR/RLAIF}}
-        \resumeItem{Sole owner of post-training for multi-reference product-detail-page image generation from tech packs for an enterprise customer; own the \textbf{evaluation protocols, graders, and preference-data pipelines} that gate customer-model quality}
+        \resumeItem{Own post-training for \textbf{multi-reference image generation} on enterprise foundation models: data curation and SFT pipeline}
+        \resumeItem{Sole owner of an enterprise customer's model, including the \textbf{evaluation protocols, graders, and preference-data pipelines} that gate its quality}
       \resumeItemListEnd
 
     \resumeSubheading
       {Amazon (Prime Video \& Search)}{Palo Alto \& Sunnyvale, CA}
-      {Senior Applied Scientist Tech Lead}{September 2021 -- March 2026}
+      {Senior Applied Scientist, Tech Lead}{September 2021 -- March 2026}
       \resumeItemListStart
-        \resumeItem{\textbf{Search (2021--2025):} Built Amazon's \textbf{large-scale multimodal video search stack} (video / text / image / structured fusion), deployed to customers; applied \textbf{RL post-training} that reduced hallucination by \textbf{28\%}; tech-led VLAP (ECCV 2024) and ICAR (AAAI 2024)}
-        \resumeItem{\textbf{Prime Video (2025--2026):} Led the GenAI Live Action Studio \textbf{video-generation infrastructure} --- autoregressive diffusion and training infrastructure for \textbf{10B+ parameter} models; controllable generation via test-time training and teacher-diffusion-forcing}
+        \resumeItem{\textbf{Search (2021--2025):} built Amazon's \textbf{multimodal video search stack} (video, text, image, and structured-data fusion), deployed to customers; tech-led VLAP (ECCV 2024) and ICAR (AAAI 2024)}
+        \resumeItem{Decided which features went into production \textbf{ranking} from A/B test analysis; \textbf{reduced hallucination in video question answering by 28\%} with SFT}
+        \resumeItem{\textbf{Prime Video (2025--2026):} led the GenAI Live Action Studio \textbf{video-generation infrastructure}: autoregressive diffusion training for \textbf{10B+ parameter} models with FSDP; controllable generation via test-time training and teacher diffusion forcing}
       \resumeItemListEnd
 
     \resumeSubheading
       {Google DeepMind}{Mountain View, CA}
       {Senior Research Software Engineer}{June 2017 -- September 2021}
       \resumeItemListStart
-        \resumeItem{Built and maintained a \textbf{video object detection training and inference system in TensorFlow} for the research team, owning training and serving (through MediaPipe); owned 2D/3D pose reconstruction models deployed on GCP at scale}
-        \resumeItem{This infrastructure underpinned AI Choreographer (ICCV 2021, co-first author, public AIST++ dataset, \textbf{700+} citations) and Attention Bottlenecks for Multimodal Fusion (NeurIPS 2021, second author, \textbf{800+} citations)}
+        \resumeItem{Built and owned the research team's \textbf{video object detection training and serving system} (TensorFlow, MediaPipe) and 2D/3D pose reconstruction models on GCP; it underpinned AI Choreographer (ICCV 2021, co-first author, \textbf{700+} citations) and Attention Bottlenecks (NeurIPS 2021, \textbf{800+} citations)}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
-%-----------IN PROGRESS-----------
-\section{In Progress}
+%-----------SKILLS-----------
+\section{Skills}
   \resumeSubHeadingListStart
-    \resumeRIP{Physics-R2 --- multi-turn RL}{Denser reward for multimodal reasoning over a two-turn episode, with a sandboxed tool harness invoked mid-rollout and reward shaping over \emph{when and how} the tool is called. Under submission.}
+    \resumeSubItem{\textbf{Post-training:} SFT, DPO, GRPO, GSPO, DAPO; rule-based and multi-component rewards}
+    \resumeSubItem{\textbf{Evaluation:} contamination audits, held-out benchmark construction, LLM-judge design and alignment checks, exact metric decompositions with bootstrap intervals}
+    \resumeSubItem{\textbf{Systems:} verl on FSDP, vLLM, PyTorch, DeepSpeed; TensorFlow (2017--2021)}
   \resumeSubHeadingListEnd
 
-%-----------OPEN-SOURCE ARTIFACTS-----------
-\section{Open-source Artifacts}
+%-----------OTHER DATA RELEASES-----------
+\section{Open-source Releases}
   \resumeSubHeadingListStart
-    \resumeSubItem{\textbf{physics-r1-code} --- training and evaluation infrastructure: audit pipeline, GSPO+DAPO RL recipe, reward and judge harness \,(\href{https://github.com/shanyang-me/physics-r1-code}{GitHub})}
-    \resumeSubItem{\textbf{\textsc{PhysCorp-A}} --- 6,432-record audited training corpus with contamination screening, cut from a 14,294-record pool \,(\href{https://huggingface.co/datasets/shanyangmie/physcorp-a}{HF})}
-    \resumeSubItem{\textbf{\textsc{PhysOlym-A}} --- 500-problem held-out olympiad benchmark, 99.8\% novel-source, EN/ET bilingual subset \,(\href{https://huggingface.co/datasets/shanyangmie/physolym-a}{HF})}
-    \resumeSubItem{\textbf{AIST++} --- 1{,}408-clip motion-music dataset for 3D dance generation \,(\href{https://github.com/google/aistplusplus_api}{GitHub}, Google / ICCV 2021)}
+    \resumeSubItem{\textbf{\textsc{PhysCorp-A}} (6,432 audited records) and \textbf{\textsc{PhysOlym-A}} (500-problem held-out benchmark) on \href{https://huggingface.co/shanyangmie}{Hugging Face}; \textbf{AIST++} 3D dance dataset (\href{https://github.com/google/aistplusplus_api}{Google})}
   \resumeSubHeadingListEnd
 
 %-----------SELECTED PUBLICATIONS-----------
-\section{Selected Publications}
-  \vspace{2pt}{\small\emph{Research outputs from the systems above.}}
-
+\section{Other Selected Publications}
   \resumeSubHeadingListStart
-    \resumePubFull
-      {Physics-R1: An Audited Olympiad Corpus and Recipe for Visual Physics Reasoning}
-      {\textbf{S Yang}}
-      {arXiv 2026 \,(\href{https://arxiv.org/abs/2605.14040}{2605.14040}) --- \href{https://shanyang.me/physics-r1-page/}{project} / \href{https://github.com/shanyang-me/physics-r1-code}{code} / \href{https://huggingface.co/shanyangmie}{data}}
-      {Sole-author. Three-stage contamination audit (14,294 $\to$ 6,432 records), 500-problem held-out benchmark, composite reward system, and GSPO+DAPO recipe on verl/FSDP with vLLM rollouts; $+18.3$\,pp on PhysOlym-A, $+15.7$\,pp on PhysReason at 8B.}
-
     \resumePubBrief
       {Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?}
       {Z Wang, K Deng, D Blackburn, L Lu, J Liang, Y Lou, M Bansal, \textbf{S Yang}}
@@ -189,11 +192,6 @@
       {ECCV 2024}
 
     \resumePubBrief
-      {ICAR: Image-based Complementary Auto Reasoning}
-      {X Wang, A Liang, J Liang, M Lin, Y Lou, \textbf{S Yang}}
-      {AAAI 2024}
-
-    \resumePubBrief
       {Attention Bottlenecks for Multimodal Fusion}
       {A Nagrani, \textbf{S Yang}, A Arnab, A Jansen, C Schmid, C Sun}
       {NeurIPS 2021 --- \textbf{800+ citations}}
@@ -202,11 +200,6 @@
       {AI Choreographer: Music Conditioned 3D Dance Generation with AIST++}
       {R Li*, \textbf{S Yang}*, DA Ross, A Kanazawa}
       {ICCV 2021 --- \textbf{700+ citations}}
-
-    \resumePubBrief
-      {Physics-Inspired Garment Recovery from a Single-View Image}
-      {\textbf{S Yang}, Z Pan, T Amert, K Wang, L Yu, T Berg, MC Lin}
-      {ACM ToG 2018 --- \textbf{100+ citations}}
 
     \resumePubBrief
       {Modeling Context in Referring Expressions}
